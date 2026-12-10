@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mystery-market-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: dev_root_password_change_me
+      MYSQL_DATABASE: mystery_market
+    ports:
+      - "3306:3306"
+    volumes:
+      - mystery_market_mysql:/var/lib/mysql
+volumes:
+  mystery_market_mysql:
